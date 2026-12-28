@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Boost Açaí — Cardápio</title>
   <style>
     :root {
@@ -15,6 +15,7 @@
       --gold-bg: #fffbeb;
       --amber: #b45309;
       --amber-bg: #fef3c7;
+      --danger: #dc2626;
       --text: #1f1629;
       --muted: #6b5f78;
       --border: #e5dcf0;
@@ -38,7 +39,7 @@
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #fff;
-      padding: 18px 16px 16px;
+      padding: 16px 16px 14px;
       text-align: center;
       position: sticky;
       top: 0;
@@ -53,8 +54,8 @@
     }
 
     header p {
-      margin: 4px 0 0;
-      font-size: 0.82rem;
+      margin: 3px 0 0;
+      font-size: 0.78rem;
       opacity: 0.92;
     }
 
@@ -119,7 +120,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      transition: transform 0.12s ease;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .combo-btn.applied {
+      background: var(--accent);
     }
 
     .combo-btn:active {
@@ -221,17 +226,9 @@
       color: var(--amber);
       border: 1px solid #fcd34d;
       border-radius: 10px;
-      padding: 12px;
+      padding: 10px 12px;
       font-size: 0.8rem;
-      line-height: 1.45;
-    }
-
-    .alert p {
-      margin: 0 0 6px;
-    }
-
-    .alert p:last-child {
-      margin-bottom: 0;
+      line-height: 1.4;
     }
 
     .policy-note {
@@ -283,12 +280,26 @@
       font-family: inherit;
       color: var(--text);
       background: #fff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     input[type="text"]:focus,
     textarea:focus {
       outline: none;
       border-color: var(--primary);
+    }
+
+    input[type="text"].invalid {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+    }
+
+    .field-error {
+      display: none;
+      margin: 6px 0 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--danger);
     }
 
     .summary-row {
@@ -324,7 +335,7 @@
     .brand-footer p.sub {
       margin: 0;
       font-size: 0.72rem;
-      opacity: 0.8;
+      opacity: 0.85;
     }
 
     .footer-bar {
@@ -407,7 +418,7 @@
         <span class="badge badge-gold">1 clique</span>
       </h2>
       <button type="button" class="combo-btn" id="btnCombo">
-        <span id="comboTitulo">Combo Energia</span>
+        <span id="comboTitulo">Pedir Combo Energia (300ml)</span>
         <span id="comboPreco">R$ 22,50</span>
       </button>
       <p class="combo-desc" id="comboDesc"></p>
@@ -450,8 +461,8 @@
         </button>
       </div>
       <div class="policy-note">
-        <p><strong>Como funciona:</strong> os <strong>R$ 5,00</strong> não são custo extra — são uma garantia que volta como crédito ou devolução quando o pote retornar limpo e com tampa.</p>
-        <p><strong>Cuidado rápido:</strong> lave com água limpa, detergente e o <strong>lado macio da esponja</strong>. Evite o lado áspero ou palha de aço para não riscar — assim o pote segue sempre novo e higiênico para todo mundo.</p>
+        <p><strong>Garantia (R$ 5,00):</strong> volta como crédito ou reembolso quando o pote retornar limpo, com tampa e intacto.</p>
+        <p><strong>Cuidado rápido:</strong> lave com água limpa, detergente e o <strong>lado macio da esponja</strong> — evite o lado áspero ou palha de aço para não riscar.</p>
       </div>
     </section>
 
@@ -459,6 +470,7 @@
       <h2>6. Seu nome e entrega</h2>
       <label class="field-label" for="inputNome">Nome / Apelido (só para identificar o pote)</label>
       <input type="text" id="inputNome" maxlength="40" placeholder="Ex.: João (Manutenção)" autocomplete="off" />
+      <p class="field-error" id="nomeError">Informe seu nome para identificarmos seu pote.</p>
 
       <div style="height: 10px;"></div>
 
@@ -472,13 +484,12 @@
     </section>
 
     <div class="alert">
-      <p><strong>Alérgenos:</strong> granola, paçoca, leite em pó e amendoim podem conter glúten, lactose ou oleaginosas. Se tiver restrição grave, avise nas observações.</p>
-      <p><strong>Pote retornável BPA-Free:</strong> traga limpo e com tampa na próxima troca. Ao devolver intacto caso saia do sistema, a caução de R$ 5,00 é reembolsada.</p>
+      <strong>Alérgenos:</strong> granola, paçoca, leite em pó e amendoim podem conter glúten, lactose ou oleaginosas. Se tiver restrição grave, avise nas observações.
     </div>
 
     <div class="brand-footer">
       <p class="slogan">“O frescor do Norte que levanta o espírito e sustenta a lida.”</p>
-      <p class="sub">Sistema fechado de potes retornáveis BPA-Free</p>
+      <p class="sub">Potes retornáveis BPA-Free • Feito sob encomenda</p>
     </div>
   </main>
 
@@ -527,7 +538,7 @@
         { nome: "Brownie embalado", precoCentavos: 600 }
       ],
       comboDestaque: {
-        titulo: "Aplicar Combo Energia (300ml)",
+        titulo: "Pedir Combo Energia (300ml)",
         descricao: "300ml + Granola + Paçoca + Creme de avelã (montado em 1 clique)",
         tamanhoId: "300ml",
         bases: ["Granola", "Paçoca"],
@@ -636,10 +647,18 @@
     const elBtnTemPote = document.getElementById("btnTemPote");
     const elBtnSemPote = document.getElementById("btnSemPote");
     const elNome = document.getElementById("inputNome");
+    const elNomeError = document.getElementById("nomeError");
     const elObs = document.getElementById("inputObs");
     const elSummary = document.getElementById("summaryContainer");
     const elFooterTotal = document.getElementById("footerTotal");
     const elBtnEnviar = document.getElementById("btnEnviar");
+
+    let comboFeedbackTimer = null;
+
+    function limparErroNome() {
+      elNome.classList.remove("invalid");
+      elNomeError.style.display = "none";
+    }
 
     function criarLinhaResumo(label, valor, isTotal = false) {
       const row = document.createElement("div");
@@ -678,7 +697,9 @@
 
       elComboSection.style.display = CONFIG.mostrarCombo ? "block" : "none";
       if (CONFIG.mostrarCombo) {
-        elComboTitulo.textContent = CONFIG.comboDestaque.titulo;
+        if (!elBtnCombo.classList.contains("applied")) {
+          elComboTitulo.textContent = CONFIG.comboDestaque.titulo;
+        }
         elComboPreco.textContent = formatarMoeda(calcularComboPreco(CONFIG.comboDestaque));
         elComboDesc.textContent = CONFIG.comboDestaque.descricao;
       }
@@ -785,8 +806,19 @@
       state.tamanhoId = CONFIG.comboDestaque.tamanhoId;
       state.basesSelecionadas = [...CONFIG.comboDestaque.bases];
       state.extrasSelecionados = [...CONFIG.comboDestaque.extras];
+
+      elBtnCombo.classList.add("applied");
+      elComboTitulo.textContent = "Combo aplicado! Agora é só pôr seu nome";
+      if (comboFeedbackTimer) clearTimeout(comboFeedbackTimer);
+      comboFeedbackTimer = setTimeout(() => {
+        elBtnCombo.classList.remove("applied");
+        elComboTitulo.textContent = CONFIG.comboDestaque.titulo;
+      }, 1800);
+
       render();
-      elNome.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => {
+        elNome.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 350);
     });
 
     elBtnTemPote.addEventListener("click", () => {
@@ -801,6 +833,9 @@
 
     elNome.addEventListener("input", (e) => {
       state.nome = e.target.value;
+      if (state.nome.trim().length >= 2) {
+        limparErroNome();
+      }
     });
 
     elObs.addEventListener("input", (e) => {
@@ -810,10 +845,13 @@
     elBtnEnviar.addEventListener("click", () => {
       if (!CONFIG.lojaAberta) return;
       if (state.nome.trim().length < 2) {
-        alert("Informe seu nome ou apelido para identificarmos seu pote.");
-        elNome.focus();
+        elNome.classList.add("invalid");
+        elNomeError.style.display = "block";
+        elNome.scrollIntoView({ behavior: "smooth", block: "center" });
+        elNome.focus({ preventScroll: true });
         return;
       }
+      limparErroNome();
       const msg = montarMensagemWhatsApp();
       const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
       window.location.href = url;
