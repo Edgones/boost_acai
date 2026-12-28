@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Etiquetas — Boost Açaí</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; padding: 16px; background: #f3eff7; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .etiqueta {
+      background: #fff;
+      border: 2px solid #6b21a8;
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    .etiqueta h1 {
+      margin: 0 0 2px;
+      font-size: 1.25rem;
+      color: #3b0764;
+    }
+    .etiqueta p.sub {
+      margin: 0 0 8px;
+      font-size: 0.72rem;
+      color: #5b4d6b;
+    }
+    .etiqueta .cuidado {
+      border-top: 1px dashed #d8b4fe;
+      padding-top: 8px;
+      font-size: 0.74rem;
+      color: #2e1065;
+      line-height: 1.35;
+    }
+    .etiqueta .slogan {
+      margin: 8px 0 0;
+      font-size: 0.66rem;
+      font-style: italic;
+      color: #6b21a8;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .grid { gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid" id="grid"></div>
+  <script>
+    const htmlEtiqueta = `
+      <div class="etiqueta">
+        <h1>Boost Açaí</h1>
+        <p class="sub">Açaí natural, brasileiro e refrescante.</p>
+        <div class="cuidado">
+          <strong>Pote Retornável BPA-Free</strong><br/>
+          Lave com água, detergente e <strong>lado macio da esponja</strong>.<br/>
+          Evite lado áspero ou palha de aço para não riscar.
+        </div>
+        <p class="slogan">“O frescor do Norte que levanta o espírito e sustenta a lida.”</p>
+      </div>
+    `;
+    document.getElementById("grid").innerHTML = htmlEtiqueta.repeat(8);
+  </script>
+</body>
+</html>
