@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boost Açaí — Cardápio</title>
+  <style>
+    :root {
+      --roxo-escuro: #3b0764;
+      --roxo-principal: #6b21a8;
+      --roxo-claro: #f6f2fa;
+      --borda: #e5d8f0;
+      --texto: #1f1629;
+      --texto-suave: #5b4d6b;
+      --verde: #16a34a;
+      --branco: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: #f3eff7;
+      color: var(--texto);
+      line-height: 1.45;
+      padding-bottom: 32px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--roxo-escuro), var(--roxo-principal));
+      color: var(--branco);
+      text-align: center;
+      padding: 26px 16px 22px;
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 18px;
+      box-shadow: 0 4px 12px rgba(59, 7, 100, 0.18);
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+
+    main {
+      max-width: 520px;
+      margin: 18px auto 0;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(59, 7, 100, 0.05);
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      color: var(--roxo-escuro);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card h2 span {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--texto-suave);
+    }
+
+    .opcoes-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opcao {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .opcao:hover {
+      background: var(--roxo-claro);
+    }
+
+    .opcao-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .opcao input[type="radio"],
+    .opcao input[type="checkbox"] {
+      accent-color: var(--roxo-principal);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .preco {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--roxo-principal);
+    }
+
+    .policy-box {
+      background: var(--roxo-claro);
+      border-left: 4px solid var(--roxo-principal);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: #2e1065;
+    }
+
+    .policy-box strong.titulo {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .policy-box p {
+      margin: 0 0 6px;
+    }
+
+    .policy-box p.cuidado {
+      margin: 0;
+      padding-top: 6px;
+      border-top: 1px solid var(--borda);
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      color: var(--texto);
+      margin-top: 6px;
+      background: #fff;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: 2px solid rgba(107, 33, 168, 0.25);
+      border-color: var(--roxo-principal);
+    }
+
+    .resumo {
+      background: var(--roxo-escuro);
+      color: var(--branco);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .resumo-linha {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .btn-whats {
+      width: 100%;
+      background: var(--verde);
+      color: var(--branco);
+      border: none;
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    .btn-whats:hover {
+      filter: brightness(0.95);
+    }
+
+    .erro {
+      color: #b91c1c;
+      font-size: 0.82rem;
+      margin-top: 8px;
+      display: none;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 12px 6px;
+      font-size: 0.82rem;
+      color: var(--texto-suave);
+    }
+
+    footer p.slogan {
+      font-style: italic;
+      margin: 0 0 6px;
+      color: var(--roxo-escuro);
+    }
+
+    footer p.rodape-sistema {
+      margin: 0;
+      font-size: 0.72rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Boost Açaí</h1>
+    <p>Açaí natural, brasileiro e refrescante.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. Seu nome</h2>
+      <input type="text" id="clienteNome" placeholder="Ex.: Carlos (Setor / Hangar)" />
+    </section>
+
+    <section class="card">
+      <h2>2. Escolha o tamanho <span>Obrigatório</span></h2>
+      <div class="opcoes-grid" id="listaTamanhos"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. Acompanhamentos base <span id="limiteBaseTexto">Até 2 inclusos</span></h2>
+      <div class="opcoes-grid" id="listaBases"></div>
+    </section>
+
+    <section class="card">
+      <h2>4. Extras <span>Opcional</span></h2>
+      <div class="opcoes-grid" id="listaExtras"></div>
+    </section>
+
+    <section class="card">
+      <h2>5. Pote retornável <span>Obrigatório</span></h2>
+      <div class="opcoes-grid">
+        <label class="opcao">
+          <div class="opcao-info">
+            <input type="radio" name="pote" value="troca" checked onchange="atualizarTotal()" />
+            <span>Tenho pote para troca</span>
+          </div>
+          <span class="preco">R$ 0,00</span>
+        </label>
+        <label class="opcao">
+          <div class="opcao-info">
+            <input type="radio" name="pote" value="caucao" onchange="atualizarTotal()" />
+            <span>Preciso de pote (caução)</span>
+          </div>
+          <span class="preco">+R$ 5,00</span>
+        </label>
+      </div>
+
+      <div class="policy-box">
+        <strong class="titulo">Como funciona o pote retornável (BPA-Free)</strong>
+        <p>• <strong>Troca (R$ 0,00):</strong> trouxe seu pote limpo e com tampa? Não paga nada pela embalagem.</p>
+        <p>• <strong>Garantia (+R$ 5,00):</strong> na primeira vez (ou se esquecer o pote), os R$ 5,00 ficam apenas como caução e são <strong>devolvidos ou abatidos</strong> quando o pote voltar em bom estado.</p>
+        <p class="cuidado">
+          <strong>Cuidado rápido:</strong> lave com água limpa, detergente e o <strong>lado macio da esponja</strong>. Evite o lado áspero ou palha de aço para não riscar — assim o pote continua sempre novo e higiênico para todo mundo.
+        </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>6. Observações <span>Opcional</span></h2>
+      <textarea id="observacoes" rows="2" placeholder="Ex.: sem banana, mandar separado, horário preferido..."></textarea>
+    </section>
+
+    <section class="resumo">
+      <div class="resumo-linha">
+        <span>Total estimado</span>
+        <span id="valorTotal">R$ 0,00</span>
+      </div>
+      <button type="button" class="btn-whats" onclick="enviarPedido()">
+        Enviar pedido no WhatsApp
+      </button>
+      <div id="msgErro" class="erro"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="slogan">“O frescor do Norte que levanta o espírito e sustenta a lida.”</p>
+    <p class="rodape-sistema">Sistema fechado de potes retornáveis BPA-Free</p>
+  </footer>
+
+  <script>
+    const CONFIG = {
+      whatsapp: "5512981533166", // <-- TROQUE pelo seu número (55 + DDD + número)
+      caucaoValor: 5.00,
+      limiteBases: 2,
+      tamanhos: [
+        { id: "300ml", label: "300ml (240g)", preco: 18.00 },
+        { id: "500ml", label: "500ml (400g)", preco: 26.00 }
+      ],
+      bases: [
+        "Granola tradicional",
+        "Leite em pó",
+        "Banana",
+        "Morango",
+        "Paçoca",
+        "Leite condensado"
+      ],
+      extras: [
+        { id: "extra_granola", label: "Granola extra", preco: 3.00 },
+        { id: "extra_leite_po", label: "Leite em pó extra", preco: 3.00 },
+        { id: "extra_pacoca", label: "Paçoca extra", preco: 3.00 },
+        { id: "extra_morango", label: "Morango extra", preco: 4.00 }
+      ]
+    };
+
+    function formatarMoeda(valor) {
+      return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function renderizarCardapio() {
+      const listaTamanhos = document.getElementById("listaTamanhos");
+      listaTamanhos.innerHTML = CONFIG.tamanhos.map((t, index) => `
+        <label class="opcao">
+          <div class="opcao-info">
+            <input type="radio" name="tamanho" value="${t.id}" ${index === 0 ? "checked" : ""} onchange="atualizarTotal()" />
+            <span>${t.label}</span>
+          </div>
+          <span class="preco">${formatarMoeda(t.preco)}</span>
+        </label>
+      `).join("");
+
+      const listaBases = document.getElementById("listaBases");
+      listaBases.innerHTML = CONFIG.bases.map((base) => `
+        <label class="opcao">
+          <div class="opcao-info">
+            <input type="checkbox" name="base" value="${base}" onchange="validarLimiteBases(this)" />
+            <span>${base}</span>
+          </div>
+          <span class="preco">Incluso</span>
+        </label>
+      `).join("");
+
+      const listaExtras = document.getElementById("listaExtras");
+      listaExtras.innerHTML = CONFIG.extras.map((extra) => `
+        <label class="opcao">
+          <div class="opcao-info">
+            <input type="checkbox" name="extra" value="${extra.id}" onchange="atualizarTotal()" />
+            <span>${extra.label}</span>
+          </div>
+          <span class="preco">+${formatarMoeda(extra.preco)}</span>
+        </label>
+      `).join("");
+
+      document.getElementById("limiteBaseTexto").textContent = `Até ${CONFIG.limiteBases} inclusos`;
+      atualizarTotal();
+    }
+
+    function validarLimiteBases(checkbox) {
+      const selecionados = document.querySelectorAll('input[name="base"]:checked');
+      if (selecionados.length > CONFIG.limiteBases) {
+        checkbox.checked = false;
+        mostrarErro(`Você pode escolher até ${CONFIG.limiteBases} acompanhamentos base inclusos.`);
+      } else {
+        limparErro();
+      }
+    }
+
+    function calcularPedido() {
+      const tamanhoId = document.querySelector('input[name="tamanho"]:checked')?.value;
+      const tamanho = CONFIG.tamanhos.find((t) => t.id === tamanhoId);
+      const bases = Array.from(document.querySelectorAll('input[name="base"]:checked')).map((el) => el.value);
+      const extrasIds = Array.from(document.querySelectorAll('input[name="extra"]:checked')).map((el) => el.value);
+      const extras = CONFIG.extras.filter((e) => extrasIds.includes(e.id));
+      const poteTipo = document.querySelector('input[name="pote"]:checked')?.value || "troca";
+      const caucao = poteTipo === "caucao" ? CONFIG.caucaoValor : 0;
+
+      const somaExtras = extras.reduce((acc, item) => acc + item.preco, 0);
+      const total = (tamanho ? tamanho.preco : 0) + somaExtras + caucao;
+
+      return { tamanho, bases, extras, poteTipo, caucao, total };
+    }
+
+    function atualizarTotal() {
+      limparErro();
+      const { total } = calcularPedido();
+      document.getElementById("valorTotal").textContent = formatarMoeda(total);
+    }
+
+    function mostrarErro(texto) {
+      const el = document.getElementById("msgErro");
+      el.textContent = texto;
+      el.style.display = "block";
+    }
+
+    function limparErro() {
+      const el = document.getElementById("msgErro");
+      el.style.display = "none";
+      el.textContent = "";
+    }
+
+    function montarMensagemWhatsApp(nome, observacoes, pedido) {
+      const linhas = [
+        "*NOVO PEDIDO — BOOST AÇAÍ*",
+        "",
+        `*Cliente:* ${nome}`,
+        `*Tamanho:* ${pedido.tamanho.label} (${formatarMoeda(pedido.tamanho.preco)})`,
+        `*Bases:* ${pedido.bases.length > 0 ? pedido.bases.join(", ") : "Nenhuma"}`
+      ];
+
+      if (pedido.extras.length > 0) {
+        const textoExtras = pedido.extras.map((e) => `${e.label} (+${formatarMoeda(e.preco)})`).join(", ");
+        linhas.push(`*Extras:* ${textoExtras}`);
+      }
+
+      linhas.push(
+        `*Pote:* ${pedido.poteTipo === "caucao" ? `Preciso de pote (caução +${formatarMoeda(pedido.caucao)})` : "Tenho pote para troca (R$ 0,00)"}`
+      );
+
+      if (observacoes) {
+        linhas.push(`*Obs.:* ${observacoes}`);
+      }
+
+      linhas.push("", `*TOTAL: ${formatarMoeda(pedido.total)}*`);
+      return linhas.join("\n");
+    }
+
+    function enviarPedido() {
+      const nome = document.getElementById("clienteNome").value.trim();
+      const observacoes = document.getElementById("observacoes").value.trim();
+      const pedido = calcularPedido();
+
+      if (!nome) {
+        mostrarErro("Informe seu nome para identificar o pedido.");
+        document.getElementById("clienteNome").focus();
+        return;
+      }
+
+      if (!pedido.tamanho) {
+        mostrarErro("Selecione um tamanho para continuar.");
+        return;
+      }
+
+      limparErro();
+      const mensagem = montarMensagemWhatsApp(nome, observacoes, pedido);
+      const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(mensagem)}`;
+      window.location.href = url;
+    }
+
+    renderizarCardapio();
+  </script>
+</body>
+</html>
